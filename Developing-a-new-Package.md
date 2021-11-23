@@ -68,21 +68,26 @@ endif(${Gtest_FOUND})
 
 include(GoogleTest)
 
-# configure Tests 
-
 enable_testing()
+# find all *.cpp files in the tests directory
 
-# Add all tests required 
-add_executable(FOO_TEST_1 ./tests/foo_test_1.cpp)
-target_link_libraries(FOO_TEST_1 gtest_main ${PROJECT_DEPENDENCIES})
+file(GLOB TEST_SOURCES tests/*.cpp )
 
-add_executable(FOO_TEST_2 ./tests/foo_test_2.cpp)
-target_link_libraries(FOO_TEST_2 gtest_main ${PROJECT_DEPENDENCIES})
+# create a test executable for each test file
+foreach(TEST_SOURCE ${TEST_SOURCES})
 
-# add tests into gtest discovery process
-gtest_discover_tests(FOO_TEST_1)
-gtest_discover_tests(FOO_TEST_2)
+  get_filename_component(_src_filename ${TEST_SOURCE} NAME)
+  string(LENGTH ${_src_filename} name_length)
+  math(EXPR final_length  "${name_length}-4") # remove .cpp of the name
+  string(SUBSTRING ${_src_filename} 0 ${final_length} TEST_NAME)
 
+  
+  add_executable(${TEST_NAME}_test ${TEST_SOURCE})
+  target_link_libraries(${TEST_NAME}_test gtest_main ${PROJECT_NAME})
+  # add the test executable to the list of executables to build
+  gtest_discover_tests(${TEST_NAME}_test)
+
+endforeach()
 ```
 
 In order to link this ```./tests/CMakeLists.txt``` file into the ```CMakeLists.txt``` file of the package, the following line must be added:
@@ -93,7 +98,6 @@ if(BUILD_TESTING)
   include(./tests/CMakeLists.txt)
 endif()
 ```
-
 
 
 ## Run tests
