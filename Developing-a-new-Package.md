@@ -25,7 +25,6 @@ endif()
 
 Also this packages must be added on the ```package.xml```
 
-
 ```
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_cmake_clang_format</test_depend>
