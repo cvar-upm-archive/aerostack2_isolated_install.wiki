@@ -50,6 +50,7 @@ In order to compile this tests some lines must be added into a **NEW** ```CMakeL
 ```
 # Add gtest dependencies and install them if they are not already installed
 
+
 find_package(gtest QUIET)
 if (${Gtest_FOUND})
   MESSAGE(STATUS "Found Gtest.")
@@ -80,14 +81,16 @@ foreach(TEST_SOURCE ${TEST_SOURCES})
   string(LENGTH ${_src_filename} name_length)
   math(EXPR final_length  "${name_length}-4") # remove .cpp of the name
   string(SUBSTRING ${_src_filename} 0 ${final_length} TEST_NAME)
-
   
   add_executable(${TEST_NAME}_test ${TEST_SOURCE})
+  ament_target_dependencies(${TEST_NAME}_test  ${PROJECT_DEPENDENCIES})
   target_link_libraries(${TEST_NAME}_test gtest_main ${PROJECT_NAME})
+
   # add the test executable to the list of executables to build
   gtest_discover_tests(${TEST_NAME}_test)
 
-endforeach()
+  endforeach()
+
 ```
 
 In order to link this ```./tests/CMakeLists.txt``` file into the ```CMakeLists.txt``` file of the package, the following line must be added:
