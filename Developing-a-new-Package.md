@@ -45,7 +45,7 @@ In aerostack2 we use googletest (GTest) library to perform unit tests across the
 GTest complete documentation about how to write your own unit tests can be found at:
 https://github.com/google/googletest
 
-In order to compile this tests some lines must be added into a new ```CMakeLists.txt``` file located in a ```tests/``` folder.
+In order to compile this tests some lines must be added into a **NEW** ```CMakeLists.txt``` file located in a ```tests/``` folder.
 
 ```
 # Add gtest dependencies and install them if they are not already installed
