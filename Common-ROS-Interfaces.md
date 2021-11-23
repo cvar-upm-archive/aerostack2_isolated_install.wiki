@@ -61,9 +61,10 @@ These values correspond to the robot localization in the environment together wi
 | Topic name      |  ROS message      | Description   |
 | :----------- | :------------- | :-------------------- |
 |self_localization/position|[geometry_msgs/PointStamped](http://docs.ros.org/melodic/api/geometry_msgs/html/msg/PointStamped.html)| Estimated position (x,y,z). This information usually corresponds to position that is not refined using data from IMU |
-|self_localization/pose|[geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)| Estimated pose |
+
+<!-- |self_localization/pose|[geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)| Estimated pose |
 |self_localization/speed |[geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html) | Estimated speed |
-| self_localization/flight_state | [aerostack_msgs/FlightState](https://github.com/aerostack/aerostack_msgs/blob/v5-libeccio/msg/FlightState.msg) | Flight state (landed, hovering, ...) |
+| self_localization/flight_state | [aerostack_msgs/FlightState](https://github.com/aerostack/aerostack_msgs/blob/v5-libeccio/msg/FlightState.msg) | Flight state (landed, hovering, ...) | -->
 
 ## Environment Understanding
 
@@ -77,11 +78,11 @@ These values correspond to characteristics of the environment and its elements a
 | Topic name      |  ROS message     | Description   |
 | :----------- | :------------- | :-------------------- |
 |environment/costmap|[nav_msgs/OccupancyGrid](http://docs.ros.org/melodic/api/nav_msgs/html/msg/OccupancyGrid.html)| Environment map represented as an occupancy grid (as used by Navigation Stack). This is not implemented yet.|
-|environment/path_blocked_by_obstacle|[std_msgs/Bool](http://docs.ros.org/api/std_msgs/html/msg/Bool.html)|This message notifies that the current path cannot be followed because an obstacle has been detected along the path.|
+<!-- |environment/path_blocked_by_obstacle|[std_msgs/Bool](http://docs.ros.org/api/std_msgs/html/msg/Bool.html)|This message notifies that the current path cannot be followed because an obstacle has been detected along the path.|
 | environment/social_communication_channel | [aerostack_msgs/SocialCommunicationStatement.msg](https://github.com/aerostack/aerostack_msgs/blob/v5-libeccio/msg/SocialCommunicationStatement.msg) | Communication channel with all messages sent between different robots. |
 | environment/shared_robot_positions_channel | [aerostack_msgs/SharedRobotPosition.msg](https://github.com/aerostack/aerostack_msgs/blob/v5-libeccio/msg/SharedRobotPosition.msg) | Communication channel with positions (x,y,z) shared by multiple robots. |
 | environment/message_from_robot | [aerostack_msgs/SocialCommunicationStatement.msg](https://github.com/aerostack/aerostack_msgs/blob/v5-libeccio/msg/SocialCommunicationStatement.msg) | Message sent from another robot to the own robot. |
-| environment/dynamic_obstacles | [aerostack_msgs/DynamicObstacles.msg](https://github.com/aerostack/aerostack_msgs/blob/v5-libeccio/msg/DynamicObstacles.msg) | Dynamic obstacles in the environment. |
+| environment/dynamic_obstacles | [aerostack_msgs/DynamicObstacles.msg](https://github.com/aerostack/aerostack_msgs/blob/v5-libeccio/msg/DynamicObstacles.msg) | Dynamic obstacles in the environment. | -->
 
 ## Motion References
 
@@ -96,14 +97,14 @@ These messages are motion values to be considered as goals by quadrotor controll
 
 | Topic name      |  ROS message      | Description   |
 | :----------- | :------------- | :-------------------- |
-|motion_reference/pose|[geometry_msgs/PoseStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)|Pose reference for the controller. The following values from the message are used <x, y, z, yaw> (the values for <pitch, roll> are discarded)|
+<!-- |motion_reference/pose|[geometry_msgs/PoseStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)|Pose reference for the controller. The following values from the message are used <x, y, z, yaw> (the values for <pitch, roll> are discarded)|
 |motion_reference/speed|[geometry_msgs/TwistStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|Speed reference for the controller. The following values from the message are used <d_x, d_y, d_z, d_yaw> (the values for <d_pitch, d_roll> are discarded)|
 |motion_reference/path|[nav_msgs/Path.msg](http://docs.ros.org/api/nav_msgs/html/msg/Path.html)|Reference path to be tracked by the quadrotor. The path is defined as a list of points. Each point is defined with a pose <x, y, z, yaw> (the values for <pitch, roll> are discarded)|
 | motion_reference/trajectory | [trajectory_msgs/JointTrajectoryPoint](https://docs.ros.org/en/api/trajectory_msgs/html/msg/JointTrajectoryPoint.html) | Desired trajectory reference with points, velocities and accelerations. |
 |motion_reference/remaining_path|[nav_msgs/Path.msg](http://docs.ros.org/api/nav_msgs/html/msg/Path.html)| Remaining points of the path being followed by the multirotor. This list of points is updated each time a point is reached. When the remaining path is updated with an empty list of points, the reference path has been completed by the multirotor. Each point is defined  with a pose <x, y, z, yaw> (the values for <pitch, roll> are discarded)|
 | motion_reference/assumed_control_mode | [aerostack_msgs/MotionControlMode.msg](https://github.com/aerostack/aerostack_msgs/blob/v5-libeccio/msg/MotionControlMode.msg) | Current control mode of the flight motion controller. |
 |motion_reference/assumed_pose|[geometry_msgs/PoseStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)|Pose reference assumed by the controller. For example, the controller can generate a variable pose to follow a particular trajectory.|
-|motion_reference/assumed_speed|[geometry_msgs/TwistStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|Speed reference assumed by the controller. For example, the controller can generate a variable speed to follow a particular trajectory.|
+|motion_reference/assumed_speed|[geometry_msgs/TwistStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|Speed reference assumed by the controller. For example, the controller can generate a variable speed to follow a particular trajectory.| -->
 
 | Service Name      |  ROS service type     | Description   |
 | :----------- | :------------- | :-------------------- |
@@ -121,15 +122,7 @@ Actuator commands are messages that are accepted by the actuators of the robotic
 |actuator_command/thrust|[mavros_msgs/Thrust Message](http://docs.ros.org/en/api/mavros_msgs/html/msg/Thrust.html)|Actuator command for the multirotor specifying thrust (N: Newtons).|
 |actuator_command/pose|[geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)| Actuator command for the multirotor specifying x, y, z, roll, pitch and yaw.|
 |actuator_command/speed|[geometry_msgs/TwistStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|Actuator command for the multirotor specifying dx, dy, dz, roll rate, pitch rate and yaw rate.|
-|actuator_command/gimbal_speed|[geometry_msgs/TwistStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|Actuator command for the camera gimbal.|
+<!-- |actuator_command/gimbal_speed|[geometry_msgs/TwistStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|Actuator command for the camera gimbal.|
 | actuator_command/flight_action | [aerostack_msgs/FlightActionCommand.msg](https://github.com/aerostack/aerostack_msgs/blob/v5-libeccio/msg/FlightActionCommand.msg) | Flight command specifying a qualitative action of the robot (take off, hover or land). This command can be interpreted by some aerial platforms (e.g. Parrot drones) but it is ignored by others. |
-|actuator_command/odometry_actuation|[aerostack_msgs/OdometryActuation.msg]|Actuation command specifying an action on the odometry (e.g., reset or stop).|
+|actuator_command/odometry_actuation|[aerostack_msgs/OdometryActuation.msg]|Actuation command specifying an action on the odometry (e.g., reset or stop).| -->
 
-
-Deprecated:
-
-| Topic name      |  ROS message      | Description   |
-| :----------- | :------------- | :-------------------- |
-|actuator_command/roll_pitch_yaw_rate_thrust|[mav_msgs/RollPitchYawrateThrust.msg](http://docs.ros.org/en/melodic/api/mav_msgs/html/msg/RollPitchYawrateThrust.html)|Actuator command for the multirotor specifying roll (rad), pitch (rad), yaw rate (rad/s) and thrust (N: Newtons).|
-|actuator_command/roll_pitch|[geometry_msgs/PoseStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)|Actuator command for the multirotor specifying roll and pitch (the rest of values for <x, y, z, yaw> are discarded)|
-|actuator_command/altitude_rate_yaw_rate|[geometry_msgs/TwistStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|Actuator command for the multirotor specifying rates for altitude (d_z) and yaw (d_yaw) (the rest of values for <d_x, d_y, d_yaw, d_pitch, d_roll> are discarded)|
