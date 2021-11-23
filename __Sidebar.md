@@ -13,6 +13,10 @@
 **Tutorials** 
 * [[Example Applications]]
 
+**Developers**
+* [[Developer Guide]]
+* [[Developing a new Package]]
+
 
 **More information**
 * [Research Group CVAR](https://www.researchgate.net/lab/Computer-Vision-and-Aerial-Robotics-Pascual-Campoy)
