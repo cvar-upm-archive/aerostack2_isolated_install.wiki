@@ -24,15 +24,6 @@ Sensor measurements are values corresponding to direct measurements recorded by 
 |sensor_measurement/altitude|[geometry_msgs/PointStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PointStamped.html)|Altitude respect to the ground (in the message PointStamped, only the z value is used)|
 |sensor_measurement/sea_level_altitude|[geometry_msgs/PointStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PointStamped.html)|Sea level altitude|
 
-Deprecated topics:
-
-| Topic name      |  ROS message     | Description   |
-| :----------- | :------------- | :-------------------- |
-|sensor_measurement/position|[geometry_msgs/PointStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PointStamped.html)| Position measured by sensor (e.g., using RTK)|
-|sensor_measurement/odometry|[nav_msgs/Odometry](http://docs.ros.org/api/nav_msgs/html/msg/Odometry.html)| Odometry estimated by the platform|
-|sensor_measurement/linear_speed|[geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|Linear speed estimated by odometry (e.g. using visual odometry)|
-|sensor_measurement/rotation_angles|[geometry_msgs/Vector3Stamped](http://docs.ros.org/api/geometry_msgs/html/msg/Vector3Stamped.html)|Rotation angles yaw (rad), pitch (rad), roll (rad)|
-
 ## Raw localization from aerial platform
 
 Raw values corresponding to state estimation performed by the aerial platform. 
