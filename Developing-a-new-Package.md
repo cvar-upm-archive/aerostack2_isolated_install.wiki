@@ -108,4 +108,25 @@ To run these tests:
 ```
 $ colcon test 
 ```
- 
+
+# Package architecture.
+
+Every new package should have the following architecture:
+
+```
+/package_name
+  /include
+    /package_name
+      header_files(.hpp)
+  /launch
+  /src
+    implementation_files(.cpp)
+    main_files(.cpp)
+  /tests
+    CMakeLists.txt
+    test_files(.cpp)
+  CmakeLists.txt
+  package.xml
+  Readme.md
+  .gitignore
+```
