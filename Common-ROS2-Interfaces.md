@@ -41,9 +41,9 @@ These messages are motion values to be considered as goals by controllers.
 
 | Topic name   |  ROS message   | Quality of Service | Description   |
 | :----------- | :------------- | :----------------- | :------------ |
-|motion_reference/pose|[geometry_msgs/PoseStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)|SensorDataQoS|Pose reference for the controller. The following values from the message are used <x, y, z, yaw> (the values for <pitch, roll> are discarded)|
-|motion_reference/speed|[geometry_msgs/TwistStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|SensorDataQoS|Speed reference for the controller. The following values from the message are used <d_x, d_y, d_z, d_yaw> (the values for <d_pitch, d_roll> are discarded)|
-|motion_reference/waypoints|[as2_msgs/TrajectoryWaypoints.msg]()|DefaultQoS|Reference path to be tracked by the robot. The path is defined as a list of points. Each point is defined with a pose <x, y, z> and a yaw mode (Keep Yaw, Path Facing or Generate Yaw Trajectory). |
+|motion_reference/pose|[geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)|SensorDataQoS|Pose reference for the controller. The following values from the message are used <x, y, z, yaw> (the values for <pitch, roll> are discarded)|
+|motion_reference/speed|[geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|SensorDataQoS|Speed reference for the controller. The following values from the message are used <d_x, d_y, d_z, d_yaw> (the values for <d_pitch, d_roll> are discarded)|
+|motion_reference/waypoints|[as2_msgs/TrajectoryWaypoints]()|DefaultQoS|Reference path to be tracked by the robot. The path is defined as a list of points. Each point is defined with a pose <x, y, z> and a yaw mode (Keep Yaw, Path Facing or Generate Yaw Trajectory). |
 | motion_reference/trajectory | [trajectory_msgs/JointTrajectoryPoint](https://docs.ros.org/en/api/trajectory_msgs/html/msg/JointTrajectoryPoint.html) |SensorDataQoS| Desired trajectory reference with points, velocities and accelerations. |
 
 ## Actuator Commands
@@ -51,9 +51,9 @@ Actuator commands are messages that are accepted by the actuators of the robotic
 
 | Topic name   |  ROS message   | Quality of Service | Description   |
 | :----------- | :------------- | :----------------- | :------------ |
-|actuator_command/thrust|[mavros_msgs/Thrust Message](http://docs.ros.org/en/api/mavros_msgs/html/msg/Thrust.html)|SensorDataQoS|Actuator command for the multirotor specifying thrust (N: Newtons).|
+|actuator_command/thrust|[mavros_msgs/Thrust](http://docs.ros.org/en/api/mavros_msgs/html/msg/Thrust.html)|SensorDataQoS|Actuator command for the multirotor specifying thrust (N: Newtons).|
 |actuator_command/pose|[geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)|SensorDataQoS|Actuator command for the multirotor specifying x, y, z, roll, pitch and yaw.|
-|actuator_command/speed|[geometry_msgs/TwistStamped.msg](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|SensorDataQoS|Actuator command for the multirotor specifying dx, dy, dz, roll rate, pitch rate and yaw rate.|
+|actuator_command/speed|[geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|SensorDataQoS|Actuator command for the multirotor specifying dx, dy, dz, roll rate, pitch rate and yaw rate.|
 
 # Services
 TBD
