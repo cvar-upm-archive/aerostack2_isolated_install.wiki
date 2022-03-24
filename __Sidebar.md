@@ -8,7 +8,7 @@
 * [[Python API]]
 
 **Components**
-* [[Common ROS Interfaces]]
+* [[Common ROS2 Interfaces]]
 
 **Tutorials** 
 * [[Example Applications]]
