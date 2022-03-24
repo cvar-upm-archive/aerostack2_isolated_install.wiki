@@ -13,7 +13,7 @@ Platform represents the robot.
 
 | Topic name   |  ROS message   | Quality of Service | Description   |
 | :----------- | :------------- | :----------------- | :------------ |
-|platform/info|[as2_msgs/PlatformInfo]()|SensorDataQoS|Information about robot information: connection_state, arming_state, offboard_state, fly status and control_mode.|
+|platform/info|[as2_msgs/PlatformInfo]()|SensorDataQoS|Information about the robot: connection_state, arming_state, offboard_state, fly status and control_mode.|
 
 ## Sensor Measurements
 
