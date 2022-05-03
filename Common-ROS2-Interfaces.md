@@ -99,15 +99,18 @@ Actuator commands are messages that are accepted by the actuators of the robotic
 |platform/list_control_mode|[as2_srvs/ListControlModes]()| List available platform control modes. |
 
 <h2 id="srv-controller">Controller</h2>
+
 | Service name |  ROS service   | Description   |
 | :----------- | :------------- | :------------ |
 |controller/set_control_mode|[as2_srvs/SetControlMode]()| Set controller control mode. |
 |controller/list_control_mode|[as2_srvs/ListControlModes]()| List available controller control modes. |
 
 <h2 id="srv-motion-ref">Motion Reference</h2>
+
 **_TBD_**
 
 <h2 id="srv-gps">GPS</h2>
+
 **_TBD_**
 
 ***
