@@ -35,6 +35,14 @@ These values correspond to the robot localization in the environment together wi
 | :----------- | :------------- | :----------------- | :------------ |
 |self_localization/odom|[nav_msgs/Odometry](http://docs.ros.org/en/api/nav_msgs/html/msg/Odometry.html)|SensorDataQoS| Estimated odometry (pose and twist). |
 
+## Controller
+
+Represents the Control Manager.
+
+| Topic name   |  ROS message   | Quality of Service | Description   |
+| :----------- | :------------- | :----------------- | :------------ |
+|controller/info|[as2_msgs/ControllerInfo]()|DefaultQoS|Information about the controller state.|
+
 ## Motion Reference
 
 These messages are motion values to be considered as goals by controllers. 
@@ -56,7 +64,35 @@ Actuator commands are messages that are accepted by the actuators of the robotic
 |actuator_command/speed|[geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|SensorDataQoS|Actuator command for the multirotor specifying dx, dy, dz, roll rate, pitch rate and yaw rate.|
 
 # Services
+## Platform
+
+| Service name |  ROS service   | Description   |
+| :----------- | :------------- | :------------ |
+|platform/set_arming_state|[std_srvs/SetBool](http://docs.ros.org/en/api/std_srvs/html/srv/SetBool.html)| Arm / Disarm platform. |
+|platform/set_offboard_mode|[std_srvs/SetBool](http://docs.ros.org/en/api/std_srvs/html/srv/SetBool.html)| Enable offboard mode. |
+|platform/set_control_mode|[as2_srvs/SetControlMode]()| Set platform control mode. |
+|platform/takeoff|[std_srvs/SetBool](http://docs.ros.org/en/api/std_srvs/html/srv/SetBool.html)| Takeoff platform. |
+|platform/land|[std_srvs/SetBool](http://docs.ros.org/en/api/std_srvs/html/srv/SetBool.html)| Land platform. |
+|platform/state_machine_event|[as2_srvs/SetPlatformStateMachineEvent]()| Send event to Platform State Machine. |
+|platform/list_control_mode|[as2_srvs/ListControlModes]()| List available platform control modes. |
+
+## Controller
+| Service name |  ROS service   | Description   |
+| :----------- | :------------- | :------------ |
+|controller/set_control_mode|[as2_srvs/SetControlMode]()| Set controller control mode. |
+|controller/list_control_mode|[as2_srvs/ListControlModes]()| List available controller control modes. |
+
+## Motion Reference
+TBD
+
+## GPS
 TBD
 
 # Actions
-TBD
+## Behaviours
+| Action name |  ROS action   | Description   |
+| :---------- | :------------ | :------------ |
+|TakeOffBehaviour|[as2_msgs/TakeOff]()| Do takeoff with a given height and speed. |
+|GoToWaypointBahviour|[as2_msgs/GoToWaypoint]()| Go to a specific position with a given cruise speed and yaw mode. |
+|FollowPathBahviour|[as2_msgs/FollowPath]()| Follow a given trajectory path. |
+|LandBehaviour|[as2_msgs/Land]()| Do land with a given speed. |
