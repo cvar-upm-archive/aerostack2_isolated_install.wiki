@@ -1,10 +1,28 @@
-Aerostack2 uses common ROS2 interfaces like topics, services and actions.
+Aerostack2 uses common ROS2 interfaces like **topics**, **services** and **actions**.
 
 This page describes common ROS2 interfaces for inter-process communication used by Aerostack2. The goal of this set of interfaces is to facilitate the interoperability of the ROS2 nodes in Aerostack2.
 
-The content of part of these messages can be visualized with the help of the following tool:
+# Table of Contents
+- [Topics](#Topics)
+  - [Platform](#Platform)
+  - [Sensor Measurements](#Sensor-Measurements)
+  - [Self localization](#Self-Localization)
+  - [Controller](#Controller)
+  - [Motion Reference](#Motion-Reference)
+  - [Actuator Commands](#Actuator-Commands)
+- [Services](#Services)
+  - [Platform](#Platform)
+  - [Controller](#Controller)
+  - [Motion Reference](#Motion-Reference)
+  - [GPS](#GPS)
+- [Actions](#Actions)
+  - [Behaviours](#Behaviours)
 
-- [[Alphanumeric viewer]]
+<!--The content of part of these messages can be visualized with the help of the following tool:
+
+- [[Alphanumeric viewer]]-->
+
+***
 
 # Topics
 ## Platform
@@ -63,6 +81,8 @@ Actuator commands are messages that are accepted by the actuators of the robotic
 |actuator_command/pose|[geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html)|SensorDataQoS|Actuator command for the multirotor specifying x, y, z, roll, pitch and yaw.|
 |actuator_command/speed|[geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)|SensorDataQoS|Actuator command for the multirotor specifying dx, dy, dz, roll rate, pitch rate and yaw rate.|
 
+***
+
 # Services
 ## Platform
 
@@ -83,10 +103,12 @@ Actuator commands are messages that are accepted by the actuators of the robotic
 |controller/list_control_mode|[as2_srvs/ListControlModes]()| List available controller control modes. |
 
 ## Motion Reference
-TBD
+**_TBD_**
 
 ## GPS
-TBD
+**_TBD_**
+
+***
 
 # Actions
 ## Behaviours
@@ -96,3 +118,5 @@ TBD
 |GoToWaypointBahviour|[as2_msgs/GoToWaypoint]()| Go to a specific position with a given cruise speed and yaw mode. |
 |FollowPathBahviour|[as2_msgs/FollowPath]()| Follow a given trajectory path. |
 |LandBehaviour|[as2_msgs/Land]()| Do land with a given speed. |
+
+***
