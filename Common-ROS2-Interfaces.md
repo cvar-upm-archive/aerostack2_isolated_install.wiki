@@ -4,19 +4,19 @@ This page describes common ROS2 interfaces for inter-process communication used 
 
 # Table of Contents
 - [Topics](#Topics)
-  - [Platform](#Platform)
-  - [Sensor Measurements](#Sensor-Measurements)
-  - [Self localization](#Self-Localization)
-  - [Controller](#Controller)
-  - [Motion Reference](#Motion-Reference)
-  - [Actuator Commands](#Actuator-Commands)
+  - [Platform](#topic-platform)
+  - [Sensor Measurements](#topic-sensor-measurements)
+  - [Self Localization](#topic-self-loc)
+  - [Controller](#topic-controller)
+  - [Motion Reference](#topic-motion-ref)
+  - [Actuator Commands](#topic-act-cmd)
 - [Services](#Services)
-  - [Platform](#Platform)
-  - [Controller](#Controller)
-  - [Motion Reference](#Motion-Reference)
-  - [GPS](#GPS)
+  - [Platform](#srv-platform)
+  - [Controller](#srv-controller)
+  - [Motion Reference](#srv-motion-ref)
+  - [GPS](#srv-gps)
 - [Actions](#Actions)
-  - [Behaviours](#Behaviours)
+  - [Behaviours](#act-behaviours)
 
 <!--The content of part of these messages can be visualized with the help of the following tool:
 
@@ -25,7 +25,7 @@ This page describes common ROS2 interfaces for inter-process communication used 
 ***
 
 # Topics
-## Platform
+<h2 id="topic-platform">Platform</h2>
 
 Platform represents the robot.
 
@@ -34,6 +34,7 @@ Platform represents the robot.
 |platform/info|[as2_msgs/PlatformInfo]()|DefaultQoS|Information about the robot: connection_state, arming_state, offboard_state, fly status and control_mode.|
 
 ## Sensor Measurements
+<h2 id="topic-sensor-measurements">Sensor Measurements</h2>
 
 Sensor measurements are values corresponding to direct measurements recorded by sensors. 
 
@@ -45,7 +46,7 @@ Sensor measurements are values corresponding to direct measurements recorded by 
 |sensor_measurement/gps|[sensor_msgs/NavSatFix](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/NavSatFix.html)|SensorDataQoS|GPS (Global Positioning System) coordinates|
 |sensor_measurement/imu|[sensor_msgs/Imu](http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Imu.html)|SensorDataQoS|Inertial Measurement Unit data|
 
-## Self Localization
+<h2 id="topic-self-loc">Self Localization</h2>
 
 These values correspond to the robot localization in the environment together with kinematic values (e.g., speed) as they are believed by the robot. These values may be obtained, for example, by fusing sensor measurements with the help of extended Kalman filters (EKF).
 
@@ -53,7 +54,7 @@ These values correspond to the robot localization in the environment together wi
 | :----------- | :------------- | :----------------- | :------------ |
 |self_localization/odom|[nav_msgs/Odometry](http://docs.ros.org/en/api/nav_msgs/html/msg/Odometry.html)|SensorDataQoS| Estimated odometry (pose and twist). |
 
-## Controller
+<h2 id="topic-controller">Controller</h2>
 
 Represents the Control Manager.
 
@@ -61,7 +62,7 @@ Represents the Control Manager.
 | :----------- | :------------- | :----------------- | :------------ |
 |controller/info|[as2_msgs/ControllerInfo]()|DefaultQoS|Information about the controller state.|
 
-## Motion Reference
+<h2 id="topic-motion-ref">Motion Reference</h2>
 
 These messages are motion values to be considered as goals by controllers. 
 
@@ -72,7 +73,8 @@ These messages are motion values to be considered as goals by controllers.
 |motion_reference/waypoints|[as2_msgs/TrajectoryWaypoints]()|DefaultQoS|Reference path to be tracked by the robot. The path is defined as a list of points. Each point is defined with a pose <x, y, z> and a yaw mode (Keep Yaw, Path Facing or Generate Yaw Trajectory). |
 | motion_reference/trajectory | [trajectory_msgs/JointTrajectoryPoint](https://docs.ros.org/en/api/trajectory_msgs/html/msg/JointTrajectoryPoint.html) |SensorDataQoS| Desired trajectory reference with points, velocities and accelerations. |
 
-## Actuator Commands
+<h2 id="topic-act-cmd">Actuator Commands</h2>
+
 Actuator commands are messages that are accepted by the actuators of the robotic platform.
 
 | Topic name   |  ROS message   | Quality of Service | Description   |
@@ -84,7 +86,7 @@ Actuator commands are messages that are accepted by the actuators of the robotic
 ***
 
 # Services
-## Platform
+<h2 id="srv-platform">Platform</h2>
 
 | Service name |  ROS service   | Description   |
 | :----------- | :------------- | :------------ |
@@ -96,22 +98,23 @@ Actuator commands are messages that are accepted by the actuators of the robotic
 |platform/state_machine_event|[as2_srvs/SetPlatformStateMachineEvent]()| Send event to Platform State Machine. |
 |platform/list_control_mode|[as2_srvs/ListControlModes]()| List available platform control modes. |
 
-## Controller
+<h2 id="srv-controller">Controller</h2>
 | Service name |  ROS service   | Description   |
 | :----------- | :------------- | :------------ |
 |controller/set_control_mode|[as2_srvs/SetControlMode]()| Set controller control mode. |
 |controller/list_control_mode|[as2_srvs/ListControlModes]()| List available controller control modes. |
 
-## Motion Reference
+<h2 id="srv-motion-ref">Motion Reference</h2>
 **_TBD_**
 
-## GPS
+<h2 id="srv-gps">GPS</h2>
 **_TBD_**
 
 ***
 
 # Actions
-## Behaviours
+<h2 id="act-behaviours">Behaviours</h2>
+
 | Action name |  ROS action   | Description   |
 | :---------- | :------------ | :------------ |
 |TakeOffBehaviour|[as2_msgs/TakeOff]()| Do takeoff with a given height and speed. |
