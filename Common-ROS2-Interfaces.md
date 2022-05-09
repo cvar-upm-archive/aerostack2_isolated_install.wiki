@@ -3,6 +3,7 @@ Aerostack2 uses common ROS2 interfaces like **topics**, **services** and **actio
 This page describes common ROS2 interfaces for inter-process communication used by Aerostack2. The goal of this set of interfaces is to facilitate the interoperability of the ROS2 nodes in Aerostack2.
 
 # Table of Contents
+- [Using AS2 interfaces](#using-as2-interfaces)
 - [Topics](#Topics)
   - [Platform](#topic-platform)
   - [Sensor Measurements](#topic-sensor-measurements)
@@ -21,6 +22,20 @@ This page describes common ROS2 interfaces for inter-process communication used 
 <!--The content of part of these messages can be visualized with the help of the following tool:
 
 - [[Alphanumeric viewer]]-->
+
+***
+
+# Using AS2 interfaces
+
+AS2 interfaces names **should not** be typed manually. Names are stored in:
+
+```cpp
+#include "as2_core/names/topics.hpp"
+#include "as2_core/names/services.hpp"
+#include "as2_core/names/actions.hpp"
+```
+
+You can access to a interface name via `as2_names`, e.g. `as2_names::topics::platform::info`.
 
 ***
 
