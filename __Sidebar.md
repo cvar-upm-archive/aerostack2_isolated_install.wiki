@@ -6,6 +6,8 @@
 
 **Tools**
 * [[Python API]]
+* [[CLI]]
+* [[Web UI]]
 
 **Components**
 * [[Common ROS2 Interfaces]]
