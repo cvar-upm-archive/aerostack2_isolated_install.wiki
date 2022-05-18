@@ -1,4 +1,4 @@
-Welcome to the aerostack2 wiki!
+Welcome to the Aerostack2 Wiki!
 
 Aerostack2 is a framework developed to fly aerial platforms using ROS2.
 
