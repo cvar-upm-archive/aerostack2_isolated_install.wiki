@@ -8,10 +8,10 @@ Most important features:
 - Complete modularity, allowing elements to be changed or interchanged without affecting the rest of the system
 - Independence of the aerial platform
 - Project-oriented, allowing for installation and use of only the necessary packages for the application to be developed
-- Swarming orientation.
+- Swarming orientation
 - Web UI for easy mission planning and supervision
-- Python interface for user-friendly communication with the aerial platform.
-- Packages developed in C++ for onboard execution.
+- Python interface for user-friendly communication with the aerial platform
+- Packages developed in C++ for onboard execution
 
 
 ## Latest news:
