@@ -1,5 +1,3 @@
-# Aerostack2 Installation
-
 ## License agreement
 
 Before the installation, you must [read and accept the conditions defined by the software license](https://github.com/aerostack/install/wiki/License)
