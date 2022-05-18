@@ -12,7 +12,7 @@ Most important features:
 - Web UI for easy mission **planning** and supervision
 - Python interface for **user-friendly** communication with the aerial platform
 - Packages developed in C++ for **on-board** execution
-- CLI
+- CLI provides a toolbox for easy use of the Aerostack2 pipeline
 
 
 ## Latest news:
