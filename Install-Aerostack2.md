@@ -1,5 +1,9 @@
 # Aerostack2 Installation
 
+## License agreement
+
+Before the installation, you must [read and accept the conditions defined by the software license](https://github.com/aerostack/install/wiki/License)
+
 ## Previous dependencies
 Make sure to have installed ROS2 via Debian Packages [[Foxy]](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html).
 
