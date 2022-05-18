@@ -11,7 +11,7 @@ Most important features:
 - Swarming orientation
 - Web UI for easy mission planning and supervision
 - Python interface for user-friendly communication with the aerial platform
-- Packages developed in C++ for onboard execution
+- Packages developed in C++ for on-board execution
 
 
 ## Latest news:
