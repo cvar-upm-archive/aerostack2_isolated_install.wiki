@@ -3,9 +3,14 @@
 Before the installation, you must [read and accept the conditions defined by the software license](https://github.com/aerostack/install/wiki/License)
 
 ## Previous dependencies
-Make sure to have installed ROS2 via Debian Packages [[Foxy]](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html).
+Make sure to have installed ROS2 via Debian Packages [[Foxy]](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html) [[Galactic]](https://docs.ros.org/en/galactic/Installation/Ubuntu-Install-Debians.html).
+
+For simulation install Ignition Fortress -> https://gazebosim.org/docs/fortress/install_ubuntu 
 
 ## Installation
+
+> For using and installing Aerostack2, your ROS2 environment must be settled up. If ROS2 is installed using debian packages you should run ```$ source /opt/ros/<your distro>/setup.bash ``` before running these steps.
+
 - Create a AS2 workspace:
 ```
 mkdir -p ${HOME}/aerostack2_ws/src/ && cd ${HOME}/aerostack2_ws/src/
@@ -14,7 +19,43 @@ mkdir -p ${HOME}/aerostack2_ws/src/ && cd ${HOME}/aerostack2_ws/src/
 ```
 git clone https://github.com/aerostack2-developers/aerostack2.git
 ```
-- Run AS2 installer:
+
+- Install core dependencies
+
 ```
-cd aerostack2/installers && chmod +x * && ./setup_aerostack2.bash
+# change to installers dir
+cd aerostack2/installers
+# give execution permission
+chmod +x
+./install_core_dependencies.bash
+```
+
+- Set environment vars (or add them to the ~/.bashrc file) 
+
+```
+export AEROSTACK2_PATH=$HOME/aerostack2_ws/src/aerostack2
+source $AEROSTACK2_PATH/scripts/setup_env.bash
+```
+
+Open a new terminal or update current shell with ```$ source ~/.bashrc ```
+
+- Download repositories
+```
+cd $AEROSTACK2_PATH
+vcs import --recursive < ./installers/as2_alpha_almond.repos
+# build code
+as2 build
+```
+- Select project to install 
+For downloading projects we use AS2 CLI 
+```
+# for example install mbzirc project
+as2 project -n mbzirc
+```
+
+More information on how to run each project can be found in the Readme.md located on each project folder
+
+```
+cd $AEROSTACK2_PROJECT 
+ls # list all your projects
 ```
