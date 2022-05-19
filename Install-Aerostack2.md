@@ -33,8 +33,8 @@ chmod +x *
 - Set environment vars (or add them to the ~/.bashrc file) 
 
 ```
-export AEROSTACK2_PATH=$HOME/aerostack2_ws/src/aerostack2
-source $AEROSTACK2_PATH/scripts/setup_env.bash
+echo "export AEROSTACK2_PATH=$HOME/aerostack2_ws/src/aerostack2" >> $HOME/.bashrc
+echo "source $AEROSTACK2_PATH/scripts/setup_env.bash" >> $HOME/.bashrc
 ```
 
 Open a new terminal or update current shell with ```$ source ~/.bashrc ```
