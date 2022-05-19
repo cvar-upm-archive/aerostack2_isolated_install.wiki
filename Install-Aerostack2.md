@@ -26,7 +26,7 @@ git clone https://github.com/aerostack2-developers/aerostack2.git
 # change to installers dir
 cd aerostack2/installers
 # give execution permission
-chmod +x
+chmod +x *
 ./install_core_dependencies.bash
 ```
 
