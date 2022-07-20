@@ -3,7 +3,7 @@
 Before the installation, you must [read and accept the conditions defined by the software license](https://github.com/aerostack/install/wiki/License)
 
 ## Previous dependencies
-Make sure to have installed ROS2 via Debian Packages [[Foxy]](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html) [[Galactic]](https://docs.ros.org/en/galactic/Installation/Ubuntu-Install-Debians.html).
+Make sure to have installed ROS2 via Debian Packages [[Galactic]](https://docs.ros.org/en/galactic/Installation/Ubuntu-Install-Debians.html).
 
 For simulation install Ignition Fortress -> https://gazebosim.org/docs/fortress/install_ubuntu 
 
@@ -42,7 +42,7 @@ Open a new terminal or update current shell with ```$ source ~/.bashrc ```
 - Download repositories
 ```
 cd $AEROSTACK2_PATH
-vcs import --recursive < ./installers/as2_alpha_almond.repos
+vcs import --recursive < ./installers/as2_beta_beetroot.repos
 # build code
 as2 build
 ```
