@@ -37,6 +37,7 @@ echo 'export AEROSTACK2_PATH=$HOME/aerostack2_ws/src/aerostack2' >> $HOME/.bashr
 echo 'source $AEROSTACK2_PATH/scripts/setup_env.bash' >> $HOME/.bashrc
 ```
 
+## Release installation
 Open a new terminal or update current shell with ```$ source ~/.bashrc ```
 
 - Download repositories
