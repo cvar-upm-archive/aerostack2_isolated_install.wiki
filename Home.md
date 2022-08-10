@@ -17,4 +17,5 @@ Most important features:
 
 ## Latest news:
 **[July 22, 2022]** Aerostack2 0.2.0 (Beta Beetroot) has been released!
+
 **[May 20, 2022]** We are happy to announce the release of Aerostack2 0.1 (Alpha Almond distribution).
