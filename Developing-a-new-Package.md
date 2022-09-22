@@ -6,7 +6,8 @@ In order to add a new package into Aerotack2 some test must be done.
 
 ## Style tests
 
-A Cpp style check must be done in order to use the same style through all the packages 
+A Cpp style check must be done in order to use the same style through all the packages.
+Each package must have the same ```.clang-format``` file.
 
 For configuring style tests, this must be added on the ```CMakeList.txt``` 
 
@@ -17,16 +18,17 @@ if(BUILD_TESTING)
   find_package(ament_cmake_clang_format REQUIRED)
   
   ament_cppcheck(src/ include/ tests/)
-  ament_clang_format(src/ include/ tests/)
+  ament_clang_format(src/ include/ tests/ --config ${CMAKE_CURRENT_SOURCE_DIR}/.clang-format)
+
+
 
 endif()
 
 ```
 
-Also this packages must be added on the ```package.xml```
+Also, these packages must be added to the ```package.xml```
 
 ```
-  <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_cmake_clang_format</test_depend>
   <test_depend>ament_cmake_cppcheck</test_depend>
 
@@ -35,7 +37,7 @@ Also this packages must be added on the ```package.xml```
 
 if ament clang format test fails you can autoformat the code using :
 ```
-$ ament_clang_format ./src/ ./include/ ./tests/ --reformat
+$ ament_clang_format ./src/ ./include/ ./tests/ --reformat --config .clang-format
 ```
 
 ## Functional Tests
