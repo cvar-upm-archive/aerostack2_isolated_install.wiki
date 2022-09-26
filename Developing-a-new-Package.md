@@ -7,7 +7,7 @@ In order to add a new package into Aerotack2 some test must be done.
 ## Style tests
 
 A Cpp style check must be done in order to use the same style through all the packages.
-Each package must have the same ```.clang-format``` file.
+Each package must have the same ```.clang-format``` file [[link]](https://github.com/aerostack2-developers/as2_node_template/blob/main/.clang-format).
 
 For configuring style tests, this must be added on the ```CMakeList.txt``` 
 
