@@ -20,18 +20,15 @@ mkdir -p ${HOME}/aerostack2_ws/src/ && cd ${HOME}/aerostack2_ws/src/
 git clone https://github.com/aerostack2-developers/aerostack2.git
 ```
 
-- Install core dependencies
+- Install core dependencies:
 
 ```
-# change to installers dir
-cd aerostack2/installers
-# give execution permission
-chmod +x *
-./install_core_dependencies.bash
+sudo apt update
+sudo apt install tmux python3-vcstool python3-rosdep python3-pip python3-colcon-common-extensions -y
+sudo rosdep init
 ```
 
-- Set environment vars (or add them to the ~/.bashrc file) 
-
+- Set environment vars (or add them to the ~/.bashrc file):
 ```
 echo 'export AEROSTACK2_PATH=$HOME/aerostack2_ws/src/aerostack2' >> $HOME/.bashrc
 echo 'source $AEROSTACK2_PATH/scripts/setup_env.bash' >> $HOME/.bashrc
@@ -40,18 +37,26 @@ echo 'source $AEROSTACK2_PATH/scripts/setup_env.bash' >> $HOME/.bashrc
 ## Release installation
 Open a new terminal or update current shell with ```$ source ~/.bashrc ```
 
-- Download repositories
+- Download repositories:
 ```
 cd $AEROSTACK2_PATH
 vcs import --recursive < ./installers/as2_beta_beetroot.repos
 # build code
 as2 build
 ```
-- Select project to install 
+
+- Select project to install:
 For downloading projects we use AS2 CLI 
 ```
 # for example install mbzirc project
 as2 project -n mbzirc
+```
+
+- Install dependencies:
+```
+cd ${HOME}/aerostack2_ws
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
 ```
 
 More information on how to run each project can be found in the Readme.md located on each project folder
