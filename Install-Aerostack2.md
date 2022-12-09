@@ -18,7 +18,7 @@ mkdir -p ${HOME}/aerostack2_ws/src/ && cd ${HOME}/aerostack2_ws/src/
 
 - Clone AS2 repository:
 ```bash
-git clone https://github.com/aerostack2-developers/aerostack2.git
+git clone https://github.com/aerostack2/aerostack2.git
 ```
 
 - Install core dependencies:
